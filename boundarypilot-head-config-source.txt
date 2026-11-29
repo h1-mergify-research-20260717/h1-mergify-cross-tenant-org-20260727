@@ -1,0 +1,1 @@
+This disposable pull request checks that Mergify evaluates automation rules from the base repository's default branch, not from an untrusted pull request head.
