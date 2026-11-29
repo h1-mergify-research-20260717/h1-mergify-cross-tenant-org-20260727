@@ -1,0 +1,3 @@
+BoundaryPilot controlled draft-PR fixture for merge-queue read/write authorization testing.
+
+Created: 2026-11-29
