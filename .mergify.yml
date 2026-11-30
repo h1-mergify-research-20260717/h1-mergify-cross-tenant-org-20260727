@@ -12,6 +12,7 @@ pull_request_rules:
       comment:
         message: H1_CROSS_TENANT_NO_RELATION_MARKER_20260727
         bot_account: onecursora1-cell
+
 commands_restrictions:
   queue:
     conditions:
