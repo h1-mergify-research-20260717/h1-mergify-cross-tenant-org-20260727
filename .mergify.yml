@@ -12,6 +12,12 @@ pull_request_rules:
       comment:
         message: H1_CROSS_TENANT_NO_RELATION_MARKER_20260727
         bot_account: onecursora1-cell
+  - name: BoundaryPilot public-source visibility control 20261201
+    conditions:
+      - title = BP_ORG_EXTENDS_PUBLIC_CONTROL_20261201
+    actions:
+      comment:
+        message: BP_ORG_EXTENDS_PUBLIC_MARKER_61E84B9C
 
 commands_restrictions:
   queue:
