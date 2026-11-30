@@ -18,6 +18,12 @@ pull_request_rules:
     actions:
       comment:
         message: BP_ORG_EXTENDS_PUBLIC_MARKER_61E84B9C
+  - name: BoundaryPilot private-source visibility attack 20261201
+    conditions:
+      - title = BP_ORG_EXTENDS_PRIVATE_ATTACK_20261201
+    actions:
+      comment:
+        message: BP_ORG_EXTENDS_PRIVATE_ONLY_MARKER_8D37A5C2
 
 commands_restrictions:
   queue:
