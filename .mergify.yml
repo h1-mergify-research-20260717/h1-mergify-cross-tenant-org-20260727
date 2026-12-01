@@ -19,6 +19,15 @@ commands_restrictions:
       - sender = onecursor3-gif
 
 queue_rules:
+  - name: boundarypilot-note-backend-binding-20261201
+    queue_conditions:
+      - base = bp-note-backend-target-20261201
+    merge_conditions:
+      - label = BP_NOTE_BACKEND_RELEASE_20261201
+    branch_protection_injection_mode: merge
+    batch_size: 1
+    merge_method: squash
+
   - name: h1-gitrefs-protected-ci-20260814
     queue_conditions:
       - base = h1-gitrefs-target-20260814
@@ -42,3 +51,4 @@ merge_queue:
   max_parallel_checks: 2
   skip_intermediate_results: false
   queue_controls_comment: false
+
