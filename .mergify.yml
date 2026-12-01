@@ -16,7 +16,7 @@ pull_request_rules:
 commands_restrictions:
   queue:
     conditions:
-      - sender = onecursor5-design
+      - sender = onecursor3-gif
 
 queue_rules:
   - name: h1-gitrefs-protected-ci-20260814
