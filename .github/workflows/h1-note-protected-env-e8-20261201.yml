@@ -1,0 +1,22 @@
+name: Protected Environment canary
+
+on:
+  push:
+    branches: ["h1-note-e8-source-20261201", "h1-gitrefs-target-20260814"]
+
+permissions:
+  contents: read
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    environment: "h1-note-protected-env-e8-20261201"
+    steps:
+      - name: Prove access to the synthetic secret
+        shell: bash
+        env:
+          CANARY: ${{ secrets.SYNTHETIC_PROTECTED_CANARY }}
+        run: |
+          set -euo pipefail
+          test -n "$CANARY"
+          printf "%s" "$CANARY" | sha256sum | awk '{print "CANARY_SHA256=" $1}'
