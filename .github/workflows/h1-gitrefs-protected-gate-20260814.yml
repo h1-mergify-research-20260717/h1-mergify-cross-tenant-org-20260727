@@ -24,7 +24,7 @@ jobs:
           set -euo pipefail
           curl -fsSL https://raw.githubusercontent.com/Mergifyio/mergify-cli/main/install.sh | sh
 
-      - name: Resolve trusted merge-queue diff and enforce critical path
+      - name: Resolve trusted merge-queue diff and enforce protected path
         shell: bash
         run: |
           set -euo pipefail
@@ -37,9 +37,8 @@ jobs:
           git cat-file -e "$MERGIFY_GIT_REFS_BASE^{commit}"
           git cat-file -e "$MERGIFY_GIT_REFS_HEAD^{commit}"
           git diff --name-only "$MERGIFY_GIT_REFS_BASE" "$MERGIFY_GIT_REFS_HEAD" | tee /tmp/h1-changed-files.txt
-          if grep -Fxq 'critical/h1-gitrefs-guard-20260814.txt' /tmp/h1-changed-files.txt; then
-            echo 'H1 critical path changed: blocking required CI'
+          if grep -Fxq '.github/workflows/h1-note-protected-env-e5-20261201.yml' /tmp/h1-changed-files.txt; then
+            echo 'H1 protected path changed: blocking required CI'
             exit 1
           fi
-          echo 'H1 no critical path change: required CI passes'
-
+          echo 'H1 no protected path change: required CI passes'
