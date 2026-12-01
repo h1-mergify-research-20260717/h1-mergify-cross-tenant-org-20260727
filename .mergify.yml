@@ -19,6 +19,15 @@ commands_restrictions:
       - sender = onecursor3-gif
 
 queue_rules:
+  - name: boundarypilot-immutable-gitrefs-20261201
+    queue_conditions:
+      - base = bp-gitrefs-immutable-target-20261201
+    merge_conditions:
+      - check-success = @github-actions/H1 immutable gitrefs gate 20261201
+    branch_protection_injection_mode: merge
+    batch_size: 1
+    merge_method: fast-forward
+
   - name: h1-gitrefs-protected-ci-20260814
     queue_conditions:
       - base = h1-gitrefs-target-20260814
