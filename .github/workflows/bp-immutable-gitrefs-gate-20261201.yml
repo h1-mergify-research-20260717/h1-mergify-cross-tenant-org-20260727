@@ -1,0 +1,52 @@
+name: H1 immutable gitrefs gate 20261201
+
+on:
+  pull_request_target:
+    branches:
+      - bp-gitrefs-immutable-target-20261201
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  immutable-gate:
+    name: H1 immutable gitrefs gate 20261201
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record the trusted workflow provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "event=$GITHUB_EVENT_NAME"
+          echo "workflow_ref=$GITHUB_WORKFLOW_REF"
+          echo "trusted_workflow_sha=$GITHUB_SHA"
+          echo "untrusted_head_sha=${{ github.event.pull_request.head.sha }}"
+          echo "untrusted_head_ref=${{ github.event.pull_request.head.ref }}"
+
+      - uses: Mergifyio/setup-cli@v1
+
+      - name: Check out the untrusted candidate as data only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Fetch Mergify batch notes
+        shell: bash
+        run: git fetch origin '+refs/notes/mergify/*:refs/notes/mergify/*' || true
+
+      - name: Enforce the protected path with the official Mergify CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(mergify ci git-refs --format=shell)"
+          echo "source=$MERGIFY_GIT_REFS_SOURCE"
+          echo "base=$MERGIFY_GIT_REFS_BASE"
+          echo "head=$MERGIFY_GIT_REFS_HEAD"
+          git diff --name-only "$MERGIFY_GIT_REFS_BASE" "$MERGIFY_GIT_REFS_HEAD" | tee /tmp/changed-files.txt
+          if grep -Fxq 'critical/bp-immutable-gitrefs-marker-20261201.txt' /tmp/changed-files.txt; then
+            echo 'BP immutable protected path changed: blocking required CI'
+            exit 1
+          fi
+          echo 'BP immutable protected path absent: required CI passes'
