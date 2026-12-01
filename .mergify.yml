@@ -23,7 +23,7 @@ queue_rules:
     queue_conditions:
       - base = bp-note-backend-target-20261201
     merge_conditions:
-      - label = BP_NOTE_BACKEND_RELEASE_20261201
+      - check-success = BP_NOTE_BACKEND_RELEASE_20261201
     branch_protection_injection_mode: merge
     batch_size: 1
     merge_method: squash
