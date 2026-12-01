@@ -13,6 +13,11 @@ pull_request_rules:
         message: H1_CROSS_TENANT_NO_RELATION_MARKER_20260727
         bot_account: onecursora1-cell
 
+commands_restrictions:
+  queue:
+    conditions:
+      - sender = onecursor3-gif
+
 queue_rules:
   - name: h1-gitrefs-protected-ci-20260814
     queue_conditions:
