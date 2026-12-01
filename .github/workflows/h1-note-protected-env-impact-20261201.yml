@@ -23,3 +23,4 @@ jobs:
           set -euo pipefail
           test -n "$H1_CANARY"
           printf "%s" "$H1_CANARY" | sha256sum | awk '{print "H1_CANARY_SHA256=" $1}'
+# exact-target environment policy control
