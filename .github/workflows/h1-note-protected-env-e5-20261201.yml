@@ -1,0 +1,25 @@
+name: H1 protected environment E5 20261201
+
+on:
+  push:
+    branches:
+      - h1-note-e5-source-20261201
+      - h1-gitrefs-target-20260814
+
+permissions:
+  contents: read
+
+jobs:
+  protected-environment-canary:
+    name: H1 protected environment E5 20261201
+    runs-on: ubuntu-latest
+    environment: h1-note-protected-env-e5-20261201
+    steps:
+      - name: Prove access to synthetic protected secret
+        shell: bash
+        env:
+          H1_CANARY: ${{ secrets.H1_NOTE_PROTECTED_CANARY_E5_20261201 }}
+        run: |
+          set -euo pipefail
+          test -n "$H1_CANARY"
+          printf "%s" "$H1_CANARY" | sha256sum | awk '{print "H1_CANARY_SHA256=" $1}'
